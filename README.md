@@ -82,24 +82,43 @@ jupyter notebook notebooks/solar_mppt_pipeline.ipynb
 text
 solar-mppt-neural-network/
 │
+
 ├── 📁 notebooks/
+
 │   └── solar_mppt_pipeline.ipynb      # Main pipeline notebook
+
 │
+
 ├── 📁 dataset/
+
 │   └── (dataset files)                # Place CSV files here
+
 │
+
 ├── 📁 models/                         # Pre-trained models & scalers
+
 │   ├── advanced_mppt_model.h5
+
 │   ├── best_mppt_model.h5
+
 │   ├── advanced_scaler_X.pkl
+
 │   └── advanced_scaler_y.pkl
+
 │
+
 ├── 📁 docs/
+
 │   └── technical_architecture.md      # Detailed technical documentation
+
 │
+
 ├── requirements.txt                   # Python dependencies
+
 ├── .gitignore                         # Git exclusion rules
+
 └── README.md                          # This file
+
 🏗️ Technical Architecture
 Data Pipeline
 Data Loading & Merging: Synchronizes generation and weather data
@@ -121,26 +140,42 @@ python
 Input (14 features)
     ↓
 Feature Extraction Branch
+
 ├── Dense(128) → BatchNorm → Dropout(0.3)
+
 ├── Dense(256) → BatchNorm → Dropout(0.3)
+
 ├── Dense(128) → BatchNorm
+
     ↓
+    
 Specialized Output Heads
+
 ├── Voltage Head: Dense(64) → Dense(32) → Output(1)
+
 ├── Current Head: Dense(64) → Dense(32) → Output(1)
+
 ├── Power Head:  Dense(64) → Dense(32) → Output(1)
+
     ↓
+    
 Combined Output [Voltage, Current, Power]
+
 Training Strategy
+
 Optimizer: Adam (lr=0.001)
+
 
 Loss Function: Weighted MSE (Power: 50%, Current: 30%, Voltage: 20%)
 
+
 Regularization: Batch Normalization + Dropout
+
 
 Callbacks: Early Stopping, Learning Rate Scheduling, Model Checkpointing
 
-🔧 Installation
+
+ Installation
 Detailed Dependency Installation
 bash
 # Create virtual environment (recommended)
